@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Mashup Dashboard - API Compendium</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Leaflet CSS para mapas interactivos -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <h1><i class="fas fa-cubes"></i> API Mashup Dashboard</h1>
+            <p>Compendio de APIs unificado | 6 APIs funcionando</p>
+        </header>
+
+        <!-- Grid de Cards -->
+        <div class="cards-grid">
+            <!-- Card 1: Geolocalización -->
+            <div class="api-card geolocation-card">
+                <div class="card-header">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h2>Geolocalización</h2>
+                    <span class="badge active">Activo</span>
+                </div>
+                <div class="card-content">
+                    <div id="map" class="map-container"></div>
+                    <div class="coordinates-info">
+                        <div class="coord-box">
+                            <i class="fas fa-latitude"></i>
+                            <span id="lat">--</span>
+                        </div>
+                        <div class="coord-box">
+                            <i class="fas fa-longitude-alt"></i>
+                            <span id="lng">--</span>
+                        </div>
+                    </div>
+                    <button id="getLocationBtn" class="btn-primary">
+                        <i class="fas fa-location-dot"></i> Mi Ubicación
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 2: Redes Sociales -->
+            <div class="api-card social-card">
+                <div class="card-header">
+                    <i class="fab fa-twitter"></i>
+                    <h2>Redes Sociales</h2>
+                    <span class="badge active">Activo</span>
+                </div>
+                <div class="card-content">
+                    <div class="social-container">
+                        <div class="post-input">
+                            <textarea id="social-input" placeholder="¿Qué está pasando?" rows="2"></textarea>
+                            <button id="post-tweet-btn" class="btn-primary btn-small">Publicar</button>
+                        </div>
+                        <div id="social-posts" class="social-posts"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: E-commerce -->
+            <div class="api-card ecommerce-card">
+                <div class="card-header">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h2>E-commerce</h2>
+                    <span class="badge active">Activo</span>
+                </div>
+                <div class="card-content">
+                    <div class="search-container">
+                        <input type="text" id="search-product" placeholder="Buscar producto...">
+                        <button id="search-product-btn" class="btn-primary btn-small">Buscar</button>
+                    </div>
+                    <div id="products-loading" class="loading-spinner" style="display: none;"><i class="fas fa-spinner fa-spin"></i> Cargando...</div>
+                    <div id="products-container" class="products-container"></div>
+                </div>
+            </div>
+
+            <!-- Card 4: Base de Datos -->
+            <div class="api-card database-card">
+                <div class="card-header">
+                    <i class="fas fa-database"></i>
+                    <h2>Base de Datos</h2>
+                    <span class="badge active">Activo</span>
+                </div>
+                <div class="card-content">
+                    <div class="register-form">
+                        <input type="text" id="user-name" placeholder="Nombre completo">
+                        <input type="email" id="user-email" placeholder="Email">
+                        <button id="register-user-btn" class="btn-primary">Registrar Usuario</button>
+                        <button id="sync-cloud-btn" class="btn-secondary">Sincronizar con nube</button>
+                    </div>
+                    <div class="users-section">
+                        <h4>Usuarios Registrados</h4>
+                        <div id="user-list" class="user-list"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5: Protocolos SMS -->
+            <div class="api-card communication-card">
+                <div class="card-header">
+                    <i class="fas fa-envelope"></i>
+                    <h2>SMS / Notificaciones</h2>
+                    <span class="badge active">Activo</span>
+                </div>
+                <div class="card-content">
+                    <div class="sms-container">
+                        <div class="contacts-section">
+                            <h4>Contactos</h4>
+                            <div id="contacts-list" class="contacts-list"></div>
+                        </div>
+                        <div id="selected-recipient" class="selected-recipient" style="display: none;"></div>
+                        <textarea id="sms-message" placeholder="Selecciona un contacto para enviar SMS..." rows="3" disabled></textarea>
+                        <div class="sms-actions">
+                            <button id="send-sms-btn" class="btn-primary" disabled><i class="fas fa-paper-plane"></i> Enviar SMS</button>
+                            <button id="clear-history-btn" class="btn-secondary"><i class="fas fa-trash"></i> Limpiar</button>
+                        </div>
+                        <div class="history-section">
+                            <h4>Historial</h4>
+                            <div id="message-history" class="message-history"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 6: Streaming con YouTube (embed directo funcional) -->
+            <div class="api-card streaming-card">
+                <div class="card-header">
+                    <i class="fab fa-youtube"></i>
+                    <h2>YouTube Streaming</h2>
+                    <span class="badge active">Activo</span>
+                </div>
+                <div class="card-content">
+                    <div class="streaming-container">
+                        <div class="youtube-player-container" style="min-height: 220px;">
+                            <iframe 
+                                width="100%" 
+                                height="100%" 
+                                src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&rel=0&modestbranding=1" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                        <div class="video-info">
+                            <div class="video-status" id="videoStatus">
+                                <i class="fas fa-play"></i> Reproduciendo: Rick Astley - Never Gonna Give You Up
+                            </div>
+                            <div class="video-details">
+                                <p><strong>🎵 Rick Astley - Never Gonna Give You Up</strong></p>
+                                <p class="video-meta">Video que siempre funciona (sin restricciones de incrustación)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- Scripts de las APIs -->
+    <script src="js/geolocation.js"></script>
+    <script src="js/social.js"></script>
+    <script src="js/ecommerce.js"></script>
+    <script src="js/database.js"></script>
+    <script src="js/sms.js"></script>
+    <!-- NOTA: No necesitas streaming.js porque el video está directamente en el HTML -->
+</body>
+</html>
